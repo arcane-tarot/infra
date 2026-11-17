@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: tarot-ingress
+  namespace: tarot
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: tarot.local
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: tarot-backend
+                port:
+                  number: 8000
+
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: tarot-frontend
+                port:
+                  number: 80
